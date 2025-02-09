@@ -15,8 +15,8 @@ const stats=[
         text:"Technologies Expert"
     },
     {
-        num:500,
-        text:"Code Commits"
+        num:1050,
+        text:"contributions Code Commits"
     }
 ]
 

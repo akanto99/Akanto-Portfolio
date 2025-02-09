@@ -69,8 +69,8 @@ const Contact = () => {
                         <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
                             <h3 className="text-4xl text-accent">Lets work together</h3>
                             <p className="text-white/60">
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae, dolores molestias ei
-                            </p>
+                            I'm always open to new opportunities and collaborations. Whether you have a project in mind, need assistance with Flutter development, UI/UX design, or just want to connect—feel free to reach out. Let's create something amazing together!
+                             </p>
 
                             {/* Input Fields */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

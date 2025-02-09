@@ -13,18 +13,9 @@ import WorkSliderBtns from "@/components/WorkSliderBtns";
 
 
 const projects=[
+   
     {
         num:"01",
-        category:"fontend",
-        title:"Project 1",
-        description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
-        stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],
-        image:'/aka.png',
-        live:'',
-        github:'',
-    },
-    {
-        num:"02",
         category:"Attendly",
         title:"Project 2",
         description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
@@ -34,8 +25,18 @@ const projects=[
         github:'',
     },
     {
+        num:"02",
+        category:"fontend",
+        title:"Project 1",
+        description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
+        stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],
+        image:'/aka.png',
+        live:'',
+        github:'',
+    },
+    {
         num:"03",
-        category:"SmartDoctor",
+        category:"Smart Doctor",
         title:"Project 3",
         description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
         stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],

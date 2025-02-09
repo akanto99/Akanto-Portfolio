@@ -1,12 +1,13 @@
 "use client";
-import {FaHtml5, FaCss3, FaJs, FaReact, FaFigma, FaNodeJs} from "react-icons/fa";
+import { SiC, SiCplusplus, SiDart, SiFirebase, SiFlutter, SiMysql, SiPostman, SiAdobexd, SiJson, } from "react-icons/si";
+import { FaAndroid, FaApple, FaCss3, FaFigma, FaGit, FaHtml5, FaJava, FaJs, FaLaravel, FaNodeJs, FaPhp, FaReact, FaWordpress } from "react-icons/fa";
 
 import {SiTailwindcss, SiNextdotjs} from "react-icons/si";
 
 // About Data
 const about={
     title:"About Me",
-    description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim, cumque ut excepturi obcaecati itaque accusantium quos ",
+    description: "Passionate Flutter developer & UI/UX designer with expertise in building high-performance mobile applications. Proficient in Dart, Firebase, Laravel, and MySQL, with a strong foundation in front-end and api parsing development. I enjoy creating seamless user experiences, optimizing performance, and working collaboratively to deliver innovative solutions.",
     info:[
         {
             fieldName:"Name",
@@ -46,119 +47,103 @@ const about={
 
 
 // Experience Data
-const experience={
-    icon:'/assets/resume/badge.svg',
-    title:"My experience",
-    description:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis nostrum quo similique fugiat asper",
-    items:[
+const experience = {
+    icon: '/assets/resume/badge.svg',
+    title: "My Experience",
+    description: "Passionate Flutter developer with hands-on experience in mobile app development, UI/UX design, backend services, and training. Proven track record in building high-quality applications and mentoring aspiring developers.",
+    items: [
         {
-            company:"Prospect Engine LLC",
-            position:"Mobile Application Developer",
-            duration:"2024 - Present",
+            company: "Prospect Engine LLC",
+            position: "Flutter App & iOS Developer",
+            duration: "Nov 2024 - Feb 2025",
         },
         {
-            company:"ZoroSys IT",
-            position:"Basic former trainer",
-            duration:"summer 2023",
+            company: "ZoroSys IT",
+            position: "Advanced Flutter Trainer (ZSP02)",
+            duration: "Year : 2023",
         },
         {
-            company:"E-commerce Startup",
-            position:"Freelance App Developer",
-            duration:"2022",
+            company: "DevXGeo IT",
+            position: "Basic Flutter Trainer (DG)",
+            duration: "Year : 2021",
         },
         {
-            company:"DevXGeo IT",
-            position:"Flutter Trainer",
-            duration:"2021",
+            company: "Simple Academy",
+            position: "X-Founder",
+            duration: "Year : 2021",
         },
         {
-            company:"Simple Academy",
-            position:"Founder of IT",
-            duration:"2020",
+            company: "Freelance Projects",
+            position: "Flutter App Developer",
+            duration: "Year : 2020",
         },
         {
-            company:"Empty Company",
-            position:"UI/UX Designer",
-            duration:"2019",
-        },
-        {
-            company:"Simple Academy",
-            position:"Founder of IT",
-            duration:"2020",
-        },
+            company: "Trusted Islami Society",
+            position: "Founder & Audit Team Lead",
+            duration: "2020 - Present",
+        }
     ]
 };
 
-// Experience Data
-const education={
-    icon:'/assets/resume/cap.svg',
-    title:"My education",
-    description:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Perferendis nostrum quo similique fugiat asper",
-    items:[
+
+// Education Data
+const education = {
+    icon: '/assets/resume/cap.svg',
+    title: "My Education",
+    description: "Dedicated to continuous learning and skill development in computer science, mobile app development, and UI/UX design.",
+    items: [
         {
-            institution:"Ahsanullah University of Science & Communication Technology",
-            degree:"Android iOS Developer",
-            duration:"2024",
+            institution: "Ahsanullah",
+            degree: "B.Sc. in CSE",
+            duration: "2017 - 2021",
         },
         {
-            institution:"Udemy",
-            degree:"Android iOS Developer",
-            duration:"2024",
-        },
-       
-        {
-            institution:"Dot com 23",
-            degree:"Android iOS Developer",
-            duration:"2024",
+            institution: "Shaheed Ramiz Uddin Cantonment College",
+            degree: "Higher Secondary Certificate (HSC)",
+            duration: "2015 - 2016",
         },
         {
-            institution:"Dot com 23",
-            degree:"Android iOS Developer",
-            duration:"2024",
+            institution: "M.A Mazid School & College",
+            degree: "Secondary School Certificate (SSC)",
+            duration: "2013 - 2014",
         },
         {
-            institution:"Dot com 23",
-            degree:"Android iOS Developer",
-            duration:"2024",
+            institution: "ICT Division - Dot Com 23 Project",
+            degree: "Flutter Development Certification",
+            duration: "2024",
         },
-       
-       
+        {
+            institution: "Udemy",
+            degree: "Flutter & Mobile App Development Course",
+            duration: "2024",
+        }
     ]
-}
+};
 
 // Skills Data
 const skills={
     title:"My skills",
     description:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Amet beatae nisi quaerat sit ",
     skillList:[
-        {
-         icon:<FaHtml5 />,
-         name:"html 5",
-        },
-        {
-            icon:<FaCss3 />,
-            name:"css 3",
-           },
-           {
-            icon:<FaJs />,
-            name:"javascript",
-           },
-           {
-            icon:<SiNextdotjs />,
-            name:"next.js",
-           },
-           {
-            icon:<SiTailwindcss />,
-            name:"tailwind.css",
-           },
-           {
-            icon:<FaNodeJs />,
-            name:"node.js",
-           },
-           {
-            icon:<FaFigma />,
-            name:"figma",
-           },
+        { icon: <SiFlutter />, name: "Flutter" },
+        { icon: <SiDart />, name: "Dart" },
+        { icon: <FaAndroid />, name: "Android" },
+        { icon: <FaApple />, name: "iOS" },
+        { icon: <SiC />, name: "C" },
+        { icon: <SiCplusplus />, name: "C++" },
+        { icon: <FaJava />, name: "Java" },
+        { icon: <FaLaravel />, name: "Laravel" },
+        { icon: <SiMysql />, name: "MySQL" },
+        { icon: <SiFirebase />, name: "Firebase" },
+        { icon: <FaGit />, name: "Git" },
+        { icon: <SiPostman />, name: "Postman" },
+        { icon: <FaFigma />, name: "Figma" },
+        { icon: <SiAdobexd />, name: "Adobe XD" },
+        { icon: <SiJson />, name: "JSON" },
+        { icon: <FaWordpress />, name: "WordPress" },
+        { icon: <FaHtml5 />, name: "HTML 5" },
+        { icon: <FaCss3 />, name: "CSS 3" },
+        { icon: <FaJs />, name: "JavaScript" }
     ]
 };
 

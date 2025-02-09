@@ -3,6 +3,7 @@ import {Sheet, SheetContent, SheetTrigger} from '@/components/ui/sheet';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { CiMenuFries } from 'react-icons/ci';
+import Image from 'next/image'; 
 
 
 
@@ -47,12 +48,17 @@ return (
 
 
 {/* logo */}
-<div className="mt-32 mb-40 text-center text-2xl">
+<div className="mt-20 mb-12 text-center text-2xl">
 
 <Link href ="/">
 <h1 className="text-4xl font-semibold"></h1>
-<h1>Luke <span className="text-accent">.</span></h1>
-</Link>
+<Image 
+                            src="/ak.png"  
+                            alt="Logo"
+                            width={120}      
+                            height={40}    
+                            priority         
+                        /></Link>
 </div>
 
 

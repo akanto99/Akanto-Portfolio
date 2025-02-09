@@ -15,8 +15,16 @@ const Home= () =>{
         <div className="text-center xl:text-left order-2 xl:order-none">
           <span className="text-xl ">Sowftware Developer </span>
           <h1 className="h1 mb-6">Hello I'm <br /><span className="text-accent">Md Nahid Hassan Akanto</span></h1>
-          <p className="max-w-[500px] mb-9 text-white/80">I excel at crafting elegants digital experience and 
-          I am a proficient in various programming languages and technologies.</p>
+          <p className="max-w-[500px] mb-9 text-white/80">
+  Welcome to my world of Flutter Mobile Application Development! Your Flutter Expert. 🚀<br /><br />
+
+  I'm Md Nahid Hassan Akanto, a passionate Flutter developer with 5+ years of experience in building high-quality, performance-driven mobile applications.<br /><br />
+
+  Let’s bring your ideas to life — feel free to reach out!<br />
+
+  
+</p>
+
 
             {/* buttons & social */}
             <div className="flex flex-col xl:flex-row items-center gap-8">

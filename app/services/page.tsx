@@ -8,25 +8,25 @@ const services=[
     {
         num:"01",
         title:"Android App Development",
-        descriptions:"Lorem ipsum dolor sit amet,  sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        descriptions:"Crafting seamless and performance-driven Android apps using Flutter and Dart. With a deep understanding of mobile app development, I specialize in building scalable and user-friendly applications, integrated with APIs, Firebase, and more to meet your specific needs.",
         href:"https://github.com/akanto99/Payment-gateway-with-Stripe"
     },
     {
         num:"02",
-        title:"UI/UX",
-        descriptions:"Lorem ipsum dolor sit amet,  sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        title:"iOS App Development",
+        descriptions:"Transforming ideas into reality with Flutter, building top-notch iOS applications. From intuitive UI to robust functionality, I leverage Flutter's cross-platform capabilities to deliver smooth and responsive apps for iPhone users.",
         href:"https://github.com/akanto99/Payment-gateway-with-Stripe"
     },
     {
         num:"03",
-        title:"Logo Design",
-        descriptions:"Lorem ipsum dolor sit amet,  sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        title:"Wordpress Customization",
+        descriptions:"Bringing your WordPress site to life with custom themes and plugins tailored to your needs. With experience in both front-end and back-end development, I provide optimized, responsive, and feature-rich WordPress websites that reflect your brand and business.",
         href:"https://github.com/akanto99/Payment-gateway-with-Stripe"
     },
     {
         num:"04",
-        title:"SEO",
-        descriptions:"Lorem ipsum dolor sit amet,  sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        title:"UI/UX",
+        descriptions:"Designing beautiful, user-centric interfaces with Figma and Adobe XD. From wireframing to high-fidelity prototypes, I focus on delivering exceptional UI/UX experiences that engage users, enhance usability, and create delightful interactions.",
         href:"https://github.com/akanto99/Payment-gateway-with-Stripe"
     },
 ];
