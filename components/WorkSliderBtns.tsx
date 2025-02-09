@@ -2,7 +2,18 @@
 import { useSwiper } from "swiper/react";
 import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 
-const WorkSliderBtns = ({ containerStyles, btnStyle, iconsStyles }) => {
+// Define types for props
+interface WorkSliderBtnsProps {
+  containerStyles?: string;
+  btnStyle?: string;
+  iconsStyles?: string;
+}
+
+const WorkSliderBtns: React.FC<WorkSliderBtnsProps> = ({
+  containerStyles = "",
+  btnStyle = "",
+  iconsStyles = "",
+}) => {
   const swiper = useSwiper();
 
   if (!swiper) return null; // Prevent errors on first render
