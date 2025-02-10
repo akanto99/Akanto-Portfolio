@@ -16,21 +16,21 @@ const projects=[
    
     {
         num:"01",
-        category:"Attendly",
-        title:"Project 2",
-        description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
-        stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],
-        image:'/aka.png',
+        category:"Attendly C9 App",
+        title:"Project 1",
+        description:"Attendly by C9 revolutionizes transport and logistics workforce management with its comprehensive suite of tools. Seamlessly assign tasks, calculate working hours, and process salaries based on regular days, weekends, and holidays. Staff members benefit from timer calculation features, ensuring accurate time tracking, including break times, for precise payroll processing. Real-time location tracking and route monitoring empower businesses to optimize resource utilization and make proactive decisions. With its three-panel structure and robust reporting functionalities :Admin, Client & Staff",
+        stack:[  {name:"Flutter"},{name:"Dart"},{name:"Json Api"}  ],
+        image:'/attendly1.png',
         live:'',
         github:'',
     },
     {
         num:"02",
-        category:"fontend",
-        title:"Project 1",
-        description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
-        stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],
-        image:'/aka.png',
+        category:"Chaya App",
+        title:"Project 2",
+        description:"The project entitled “An Online Education Guideline System for Enhanced Learning Experiences.The Chaya application, built with Flutter, revolutionizes education in Bangladesh by providing students and parents with structured guidance. It ensures equitable access to curated resources, expert tutorials, and interactive learning tools across all academic levels. With hybrid support for Android and iOS, Chaya seamlessly integrates text, videos, and instant answers to enhance the learning experience. It bridges gaps between students, parents, and academia, empowering informed academic decisions. This thesis explores its development, impact on education, and role in fostering student success.",
+        stack:[  {name:"Flutter"},{name:"Dart"},{name:"Firebase"}  ],
+        image:'/chaya1.png',
         live:'',
         github:'',
     },
@@ -38,9 +38,9 @@ const projects=[
         num:"03",
         category:"Smart Doctor",
         title:"Project 3",
-        description:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ullam quisquam maxime minima soluta impedit assumenda eum a.",
-        stack:[  {name:"Html 5"},{name:"Css 3"},{name:"JavaScript"}  ],
-        image:'/aka.png',
+        description:"Smart Doctor – Your instant medical solution in Bangladesh! 🏥💉 Get quick access to disease information, symptoms, and treatments. Find top hospitals & specialists for expert care. Locate the nearest ambulance in emergencies. Need blood urgently? Get instant donor connections to save lives. Your trusted healthcare guide—fast, reliable, and always available! 🚑🔍",
+        stack:[  {name:"Flutter"},{name:"Dart"},{name:"Firebase"}  ],
+        image:'/smdoc.png',
         live:'',
         github:'',
     }
@@ -73,7 +73,7 @@ setProject(projects[currentIndex]);
                     <div  className="text-6xl leading-none font-extrabold text-transparent text-outline">{project.num}</div>
               
               {/* Project Category */}
-              <h2 className="text-[35px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">{project.category} project</h2>
+              <h2 className="text-[35px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">{project.category}</h2>
               
 
               {/* Project Description */}

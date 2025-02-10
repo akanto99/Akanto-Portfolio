@@ -123,7 +123,7 @@ const education = {
 // Skills Data
 const skills={
     title:"My skills",
-    description:"Lorem ipsum dolor, sit amet consectetur adipisicing elit. Amet beatae nisi quaerat sit ",
+    description:"Proficient in Flutter, Dart, Android, and iOS for mobile app development, with expertise in C, C++, Java, Laravel, and MySQL . Skilled in Firebase, Git, Postman, JSON, and WordPress, along with Figma, Adobe XD for UI/UX design, and Basic- HTML5, CSS3, JavaScript for web technologies.",
     skillList:[
         { icon: <SiFlutter />, name: "Flutter" },
         { icon: <SiDart />, name: "Dart" },
