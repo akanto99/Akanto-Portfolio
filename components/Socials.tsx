@@ -50,7 +50,7 @@ import { FaGithub, FaLinkedinIn, FaFacebook, FaInstagram } from "react-icons/fa"
 
 const socials = [
     { icon: <FaGithub />, path: "https://github.com/akanto99" },
-    { icon: <FaLinkedinIn />, path: "https://linkedin.com/in/md.nahid.hassan.akanto" },
+    { icon: <FaLinkedinIn />, path: "https://linkedin.com/in/akanto/" },
     { icon: <FaFacebook />, path: "https://facebook.com/md.nahid.hassan.akanto" },
     { icon: <FaInstagram />, path: "https://instagram.com/md.nahid.hassan.akanto" },
 ];

@@ -55,7 +55,7 @@ const experience = {
         {
             company: "Prospect Engine LLC",
             position: "Flutter App & iOS Developer",
-            duration: "Nov 2024 - Feb 2025",
+            duration: "Nov 2023 - Feb 2025",
         },
         {
             company: "ZoroSys IT",
