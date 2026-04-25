@@ -15,7 +15,7 @@ const info = [
     {
         icon: <FaEnvelope />,
         title: "Email",
-        description: "akanto.pen@gmail.com"
+        description: "akanto.appdev@gmail.com"
     },
     {
         icon: <FaMapMarkedAlt />,

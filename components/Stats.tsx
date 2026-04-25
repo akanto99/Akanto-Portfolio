@@ -3,7 +3,7 @@ import { text } from "stream/consumers";
 import CountUp from "react-countup";
 const stats=[
     {
-        num:6,
+        num:5,
         text:"Years of experience"
     },
     {
@@ -15,8 +15,8 @@ const stats=[
         text:"Technologies Expert"
     },
     {
-        num:1050,
-        text:"contributions Code Commits"
+        num:2000,
+        text:"+ contributions Code Commits"
     }
 ]
 

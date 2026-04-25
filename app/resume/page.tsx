@@ -7,8 +7,7 @@ import {SiTailwindcss, SiNextdotjs} from "react-icons/si";
 // About Data
 const about={
     title:"About Me",
-    description: "Passionate Flutter developer & UI/UX designer with expertise in building high-performance mobile applications. Proficient in Dart, Firebase, Laravel, and MySQL, with a strong foundation in front-end and api parsing development. I enjoy creating seamless user experiences, optimizing performance, and working collaboratively to deliver innovative solutions.",
-    info:[
+    description: "Passionate Flutter Mobile Application Developer & UI/UX Designer with expertise in building high-performance mobile applications. Proficient in Dart, Firebase, Laravel, MySQL, Node.js, REST API, and Socket.io for real-time communication. Experienced in integrating Google Maps API for real-time maps, SSL Payment Gateways, Push Notifications (OneSignal & Firebase), and WebSocket for live data streaming. With a strong foundation in front-end development and API parsing, I enjoy creating seamless user experiences, optimizing performance, and working collaboratively to deliver innovative solutions.",    info:[
         {
             fieldName:"Name",
             fieldValue:"Md Nahid Hassan Akanto"
@@ -19,7 +18,7 @@ const about={
         },
         {
             fieldName:"Experience",
-            fieldValue:"6+ Years"
+            fieldValue:"5+ Years"
         },
         {
             fieldName:"Skype",
@@ -52,10 +51,15 @@ const experience = {
     title: "My Experience",
     description: "Passionate Flutter developer with hands-on experience in mobile app development, UI/UX design, backend services, and training. Proven track record in building high-quality applications and mentoring aspiring developers.",
     items: [
+         {
+            company: "Labfry Technology",
+            position: "Senior Mobile App Developer",
+            duration: "May 2025 - Present",
+        },
         {
             company: "Prospect Engine LLC",
             position: "Flutter App & iOS Developer",
-            duration: "Nov 2023 - Present",
+            duration: "Nov 2023 - April 2025",
         },
         {
             company: "ZoroSys IT",
@@ -187,7 +191,7 @@ const Resume =() =>{
     <div className="flex flex-col gap-[30px] text-center xl:text-left">
         <h3 className="text-3xl font-bold">{experience.title}</h3>
         <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">{experience.description}</p>
-        <ScrollArea className="h-[400px]">
+        <ScrollArea className="h-[600px]">
             <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
                 {experience.items.map((item, index)=>{
                     return <li key={index} className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col 

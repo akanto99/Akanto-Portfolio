@@ -34,7 +34,7 @@ const Home= () =>{
                 <FiDownload className="text-xl"/>
               </Button> */}
                 <Button asChild variant="outline" size="lg" className="uppercase flex items-center gap-2">
-                <a href="/resume1.pdf" download>
+                <a href="/resume.pdf" download>
                   <span>Download CV</span>
                   <FiDownload className="text-xl" />
                 </a>
