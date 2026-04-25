@@ -18,7 +18,8 @@ const projects=[
         category:"Dinmajur",
         title:"Project 1",
         description:"Dinmajur is an instant on-demand service platform connecting customers with local service professionals at their doorstep. Built with a 3-panel structure — Dinmajur Customer, Dinmajur Task (Freelancer), and Dinmajur Partner (Retailer). Customers can book instant services like home cleaning, beauty & salon, and more. Freelancers find nearby tasks, scan QR codes to connect with shops, and withdraw earnings instantly. Partners grow their business digitally by receiving real-time orders and increasing sales through referrals.",
-        stack:[  {name:"Flutter"},{name:"Dart"},{name:"JSON API"}, {name:"Socket.io"},{name:"OneSignal"},{name:"Realtime Maps"}  ],
+stack: [ { name: "Flutter" },  { name: "Dart" },{ name: "REST API" },{ name: "Socket.io" },{ name: "OneSignal" },{ name: "Realtime Maps" },{ name: "Payment Gateway" },{ name: "Firebase" }
+],
         image:'/dinmajur.png',
         live:'',
         github:'',
@@ -78,26 +79,33 @@ setProject(projects[currentIndex]);
         <div className="container mx-auto">
             <div className="flex flex-col xl:flex-row xl:gap-[30px]">
             <div className="w-full xl:w-[50%] xl:h-[460px]  flex flex-col xl:justify-between order-2 xl:order-none">
-                <div className="flex flex-col gap-[30px] h-[50%]">
+                <div className="flex flex-col gap-[30px] ">
                     {/* outline Number */}
                     <div  className="text-6xl leading-none font-extrabold text-transparent text-outline">{project.num}</div>
               
               {/* Project Category */}
               <h2 className="text-[35px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">{project.category}</h2>
               
+<div className="flex flex-col gap-4 w-full">
 
-              {/* Project Description */}
-              <p className="text-white/60">{project.description}</p>
+  {/* Description */}
+  <p className="text-white/60 leading-relaxed">
+    {project.description}
+  </p>
 
-               {/* Stack*/}
-               <ul className="flex gap-4">{project.stack.map((item, index)=>{
-                return <li key={index} className="text-xl text-accent"> 
-                {item.name}
-                {/* remove the last commas */}
-                {index!==project.stack.length -1 &&","}
-                </li>
-              })}
-              </ul>
+  {/* Stack (always new line) */}
+  <ul className="flex flex-wrap gap-2 mt-2">
+    {project.stack.map((item, index) => (
+      <li 
+        key={index} 
+        className="text-sm text-accent bg-accent/10 px-3 py-1 rounded-md"
+      >
+        {item.name}
+      </li>
+    ))}
+  </ul>
+
+</div>
               {/* border */}
               <div className="border border-white/20"></div>
 
