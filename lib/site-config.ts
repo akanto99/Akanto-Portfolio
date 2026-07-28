@@ -1,0 +1,31 @@
+export const siteConfig = {
+  name: "Md. Nahid Hassan Akanto",
+  shortName: "Akanto",
+  title: "Md. Nahid Hassan Akanto — Senior Flutter Mobile Application Developer",
+  description:
+    "Senior Flutter Mobile Application Developer with 5+ years of experience building scalable, high-performance cross-platform apps with Clean Architecture, Firebase, BLoC and Provider.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akanto.dev",
+  email: "akanto.appdev@gmail.com",
+  phone: "+880 192 8387003",
+  location: "Uttara Sector-10, Dhaka, Bangladesh",
+  resumeUrl: "/resume.pdf",
+  keywords: [
+    "Flutter Developer",
+    "Senior Flutter Developer",
+    "Mobile App Developer",
+    "Cross-Platform Development",
+    "Dart",
+    "Firebase",
+    "BLoC",
+    "Clean Architecture",
+    "Android Developer",
+    "iOS Developer",
+    "Md Nahid Hassan Akanto",
+  ],
+  links: {
+    github: "https://github.com/akanto99",
+    linkedin: "https://linkedin.com/in/akanto",
+    facebook: "https://facebook.com/md.nahid.hassan.akanto",
+    instagram: "https://instagram.com/md.nahid.hassan.akanto",
+  },
+};

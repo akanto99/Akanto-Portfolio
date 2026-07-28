@@ -1,0 +1,69 @@
+import type { Project } from "@/types";
+
+export const projectsData: { title: string; description: string; items: Project[] } = {
+  title: "Featured Projects",
+  description: "A selection of production Flutter apps I've architected and shipped.",
+  items: [
+    {
+      num: "01",
+      category: "On-Demand Service Platform",
+      title: "Dinmajur",
+      description:
+        "An instant on-demand service platform connecting customers with local service professionals — home cleaning, beauty & salon, and more — through a 3-panel structure of Customer, Task (Freelancer), and Partner (Retailer) apps.",
+      features: [
+        "Three-panel architecture: Customer, Freelancer, and Retailer apps",
+        "Real-time order tracking with live maps and Socket.io",
+        "Instant push notifications via OneSignal",
+        "SSL payment gateway with instant freelancer withdrawals",
+        "QR-based freelancer-to-shop connection flow",
+      ],
+      stack: ["Flutter", "Dart", "REST API", "Socket.io", "OneSignal", "Firebase", "Payment Gateway"],
+      image: "/dinmajur.png",
+    },
+    {
+      num: "02",
+      category: "Workforce Management Platform",
+      title: "Attendly by C9",
+      description:
+        "A transport and logistics workforce management suite with an Admin, Client, and Staff three-panel structure — task assignment, payroll automation, and real-time location tracking in one app.",
+      features: [
+        "Admin, Client, and Staff three-panel structure",
+        "Automated payroll across regular, weekend, and holiday rates",
+        "Real-time GPS location tracking and route monitoring",
+        "Break-aware timer tracking for accurate time logs",
+      ],
+      stack: ["Flutter", "Dart", "JSON API"],
+      image: "/attendly1.png",
+    },
+    {
+      num: "03",
+      category: "EdTech Learning Platform",
+      title: "Chaya",
+      description:
+        "An education guidance app built to give Bangladeshi students and parents structured access to curated resources, expert tutorials, and interactive learning tools across all academic levels.",
+      features: [
+        "Curated academic resources and expert video tutorials",
+        "Hybrid Android/iOS support from a single Flutter codebase",
+        "Instant Q&A tooling connecting students with guidance",
+        "Firebase-backed content delivery and progress tracking",
+      ],
+      stack: ["Flutter", "Dart", "Firebase"],
+      image: "/chaya1.png",
+    },
+    {
+      num: "04",
+      category: "Healthcare Utility App",
+      title: "Smart Doctor",
+      description:
+        "An instant medical companion app for Bangladesh — disease and symptom lookup, hospital and specialist discovery, emergency ambulance location, and an instant blood-donor connection network.",
+      features: [
+        "Disease, symptom, and treatment lookup",
+        "Hospital and specialist discovery",
+        "Nearest-ambulance locator for emergencies",
+        "Instant blood-donor connection network",
+      ],
+      stack: ["Flutter", "Dart", "Firebase"],
+      image: "/smdoc.png",
+    },
+  ],
+};
