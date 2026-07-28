@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { TableOfContents, BlogSectionBlock } from "@/components/shared/BlogBlocks";
 import { blog } from "@/data/blog";
 import { siteConfig } from "@/lib/site-config";
+import { formatDate } from "@/lib/utils";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       title: post.title,
       description: post.excerpt,
       url: `${siteConfig.url}/blog/${post.slug}`,
+      publishedTime: post.date,
     },
   };
 }
@@ -72,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </h1>
 
         <p className="mt-4 text-sm text-white/40">
-          {siteConfig.name} · {post.readTime}
+          {siteConfig.name} · {formatDate(post.date)} · {post.readTime}
         </p>
 
         {post.content && post.content.length > 0 && (

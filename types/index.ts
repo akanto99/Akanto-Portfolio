@@ -92,6 +92,7 @@ export interface BlogPost {
   excerpt: string;
   tags: string[];
   readTime: string;
+  date: string;
   content?: string[];
   sections?: BlogSection[];
 }

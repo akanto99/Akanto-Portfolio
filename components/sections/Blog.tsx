@@ -10,7 +10,7 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import Reveal from "@/components/shared/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { blog } from "@/data/blog";
-import { siteConfig } from "@/lib/site-config";
+import { formatDate } from "@/lib/utils";
 
 const BlogSliderBtns = () => {
   const swiper = useSwiper();
@@ -77,7 +77,7 @@ const Blog = () => {
 
                   <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-xs text-white/40">
                     <span>
-                      {siteConfig.name} · {post.readTime}
+                      {formatDate(post.date)} · {post.readTime}
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}
