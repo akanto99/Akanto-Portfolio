@@ -25,7 +25,7 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
           variants={staggerContainer(0.12, 0.1)}
-          className="grid grid-cols-1 items-center gap-16 xl:grid-cols-[1.1fr_0.9fr] xl:gap-12"
+          className="grid grid-cols-1 items-center gap-16 xl:grid-cols-[1.3fr_0.7fr] xl:gap-10"
         >
           <div className="flex flex-col gap-6 text-center xl:text-left">
             <motion.div

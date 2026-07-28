@@ -73,9 +73,11 @@ export interface Project {
 
 export interface BlogPost {
   icon: ReactNode;
-  tag: string;
+  category: string;
   title: string;
   excerpt: string;
+  tags: string[];
+  readTime: string;
 }
 
 export interface ContactInfoItem {

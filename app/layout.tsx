@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/shared/JsonLd";
+import CustomCursor from "@/components/shared/CustomCursor";
 import { siteConfig } from "@/lib/site-config";
 
 const inter = Inter({
@@ -68,6 +69,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
         <JsonLd />
+        <CustomCursor />
         <a href="#home" className="skip-link">
           Skip to content
         </a>
