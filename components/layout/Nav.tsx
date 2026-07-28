@@ -8,7 +8,7 @@ const Nav = () => {
   const activeId = useActiveSection(sectionIds);
 
   return (
-    <nav className="flex items-center gap-8">
+    <nav className="flex items-center gap-5 2xl:gap-7">
       {navLinks.map((link) => {
         const isActive = activeId === link.href.replace("#", "");
         return (

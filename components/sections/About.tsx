@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import CountUp from "react-countup";
 import Container from "@/components/shared/Container";
 import SectionHeading from "@/components/shared/SectionHeading";
 import Reveal from "@/components/shared/Reveal";
+import AnimatedPhoto from "@/components/shared/AnimatedPhoto";
 import { about } from "@/data/about";
 
 const About = () => {
@@ -15,16 +15,7 @@ const About = () => {
 
         <div className="mt-14 grid grid-cols-1 gap-14 xl:grid-cols-[minmax(0,340px)_1fr] xl:items-start">
           <Reveal className="order-2 xl:order-1">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/10 bg-surface">
-              <Image
-                src="/aka.png"
-                alt="Portrait of Md. Nahid Hassan Akanto"
-                fill
-                sizes="(max-width: 1200px) 80vw, 320px"
-                className="object-cover object-top grayscale transition-all duration-700 hover:grayscale-0"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
-            </div>
+            <AnimatedPhoto />
           </Reveal>
 
           <div className="order-1 flex flex-col gap-10 xl:order-2">

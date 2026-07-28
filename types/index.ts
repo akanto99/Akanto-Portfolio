@@ -71,6 +71,13 @@ export interface Project {
   github?: string;
 }
 
+export interface BlogPost {
+  icon: ReactNode;
+  tag: string;
+  title: string;
+  excerpt: string;
+}
+
 export interface ContactInfoItem {
   icon: ReactNode;
   title: string;

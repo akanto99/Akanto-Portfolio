@@ -27,7 +27,7 @@ const Header = () => {
           <Logo />
         </a>
 
-        <div className="hidden items-center gap-8 xl:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           <Nav />
           <Button asChild size="default">
             <a href="#contact">Hire Me</a>
