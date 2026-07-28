@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "@/components/shared/Logo";
 import Container from "@/components/shared/Container";
 import { socialLinks } from "@/data/socials";
@@ -7,9 +8,9 @@ const Footer = () => {
   return (
     <footer className="border-t border-white/10 py-10">
       <Container className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-        <a href="#home" aria-label="Go to home section">
+        <Link href="/#home" aria-label="Go to home section">
           <Logo size={32} />
-        </a>
+        </Link>
 
         <p className="text-sm text-white/40">
           © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.

@@ -8,6 +8,7 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
     "Topics I write about and share knowledge on — Flutter architecture, backend integration, and mobile engineering practices.",
   posts: [
     {
+      slug: "bloc-vs-provider",
       icon: <Boxes size={20} />,
       category: "State Management",
       title: "BLoC vs Provider: Choosing the Right State Management for Flutter",
@@ -23,6 +24,7 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
       ],
     },
     {
+      slug: "clean-idiomatic-dart",
       icon: <SiDart size={18} />,
       category: "Dart",
       title: "Writing Clean, Idiomatic Dart for Large Flutter Codebases",
@@ -38,6 +40,7 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
       ],
     },
     {
+      slug: "firebase-integration-flutter",
       icon: <SiFirebase size={18} />,
       category: "Backend",
       title: "Integrating Firebase Auth, Firestore & Cloud Messaging in Flutter",
@@ -53,6 +56,7 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
       ],
     },
     {
+      slug: "onesignal-push-notifications-flutter",
       icon: <Bell size={20} />,
       category: "Push Notifications",
       title: "Setting Up OneSignal Push Notifications in a Flutter App",
@@ -68,6 +72,7 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
       ],
     },
     {
+      slug: "clean-architecture-flutter",
       icon: <Layers size={20} />,
       category: "Architecture",
       title: "Structuring Flutter Apps with Clean Architecture",

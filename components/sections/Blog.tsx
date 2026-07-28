@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
@@ -9,16 +9,8 @@ import Container from "@/components/shared/Container";
 import SectionHeading from "@/components/shared/SectionHeading";
 import Reveal from "@/components/shared/Reveal";
 import { Badge } from "@/components/ui/badge";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
 import { blog } from "@/data/blog";
 import { siteConfig } from "@/lib/site-config";
-import type { BlogPost } from "@/types";
 
 const BlogSliderBtns = () => {
   const swiper = useSwiper();
@@ -46,8 +38,6 @@ const BlogSliderBtns = () => {
 };
 
 const Blog = () => {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-
   return (
     <section id="blog" className="scroll-mt-20 py-16 xl:py-24">
       <Container>
@@ -63,7 +53,7 @@ const Blog = () => {
             }}
           >
             {blog.posts.map((post) => (
-              <SwiperSlide key={post.title} className="h-auto py-1">
+              <SwiperSlide key={post.slug} className="h-auto py-1">
                 <article className="flex h-full flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-accent/30 hover:bg-white/[0.04]">
                   <div className="flex items-center gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-accent">
@@ -89,14 +79,13 @@ const Blog = () => {
                     <span>
                       {siteConfig.name} · {post.readTime}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPost(post)}
+                    <Link
+                      href={`/blog/${post.slug}`}
                       className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       Read More
                       <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    </Link>
                   </div>
                 </article>
               </SwiperSlide>
@@ -105,40 +94,6 @@ const Blog = () => {
           </Swiper>
         </Reveal>
       </Container>
-
-      <Dialog open={!!selectedPost} onOpenChange={(open) => !open && setSelectedPost(null)}>
-        <DialogContent>
-          {selectedPost && (
-            <>
-              <DialogHeader>
-                <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
-                  {selectedPost.category}
-                </span>
-                <DialogTitle>{selectedPost.title}</DialogTitle>
-                <DialogDescription>
-                  {siteConfig.name} · {selectedPost.readTime}
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="mt-5 flex flex-col gap-4">
-                {selectedPost.content.map((paragraph, index) => (
-                  <p key={index} className="text-sm leading-relaxed text-white/70">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-
-              <ul className="mt-6 flex flex-wrap gap-1.5">
-                {selectedPost.tags.map((tag) => (
-                  <Badge key={tag} variant="outline">
-                    {tag}
-                  </Badge>
-                ))}
-              </ul>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 };

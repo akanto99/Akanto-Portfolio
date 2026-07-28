@@ -72,6 +72,7 @@ export interface Project {
 }
 
 export interface BlogPost {
+  slug: string;
   icon: ReactNode;
   category: string;
   title: string;

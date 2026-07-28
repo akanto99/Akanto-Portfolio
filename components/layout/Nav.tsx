@@ -1,16 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { navLinks, sectionIds } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 
 const Nav = () => {
+  const pathname = usePathname();
   const activeId = useActiveSection(sectionIds);
+  const onHome = pathname === "/";
 
   return (
     <nav className="flex items-center gap-5 2xl:gap-7">
       {navLinks.map((link) => {
-        const isActive = activeId === link.href.replace("#", "");
+        const isActive = onHome && activeId === link.href.replace("/#", "");
         return (
           <a
             key={link.href}

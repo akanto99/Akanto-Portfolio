@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -68,9 +69,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
         <JsonLd />
-        <a href="#home" className="skip-link">
+        <Link href="/#home" className="skip-link">
           Skip to content
-        </a>
+        </Link>
         <Header />
         <main>{children}</main>
         <Footer />

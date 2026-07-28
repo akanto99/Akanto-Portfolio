@@ -68,9 +68,11 @@ const CodePreviewCard = () => (
 
 const statuses = [
   { label: "Firebase", value: "Connected" },
+  { label: "REST API", value: "Online" },
   { label: "Firestore", value: "Synced" },
   { label: "OneSignal", value: "Active" },
   { label: "Play Store", value: "Live" },
+  { label: "CI Build", value: "Passing" },
 ];
 
 const StatusPanel = () => (

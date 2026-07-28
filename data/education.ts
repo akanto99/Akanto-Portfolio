@@ -5,9 +5,9 @@ export const education = {
   description: "A strong computer science foundation underpinning my engineering practice.",
   items: [
     {
-      institution: "Ahsanullah University of Science and Technology",
+      institution: "Ahsanullah",
       degree: "B.Sc. in Computer Science & Engineering",
-      duration: "2017 — 2021",
+      duration: "2017/18",
     },
     {
       institution: "Shaheed Ramiz Uddin Cantonment College",

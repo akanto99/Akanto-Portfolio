@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CiMenuFries } from "react-icons/ci";
 import { navLinks, sectionIds } from "@/data/navigation";
@@ -10,7 +11,9 @@ import { cn } from "@/lib/utils";
 
 const MobileNav = () => {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const activeId = useActiveSection(sectionIds);
+  const onHome = pathname === "/";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -28,7 +31,7 @@ const MobileNav = () => {
 
         <nav className="flex flex-col items-center gap-8">
           {navLinks.map((link) => {
-            const isActive = activeId === link.href.replace("#", "");
+            const isActive = onHome && activeId === link.href.replace("/#", "");
             return (
               <a
                 key={link.href}

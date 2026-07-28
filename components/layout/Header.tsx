@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/shared/Logo";
 import Nav from "@/components/layout/Nav";
@@ -23,14 +24,14 @@ const Header = () => {
         style={{ opacity: borderOpacity }}
       />
       <Container className="relative flex h-20 items-center justify-between">
-        <a href="#home" aria-label="Go to home section">
+        <Link href="/#home" aria-label="Go to home section">
           <Logo />
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-6 xl:flex">
           <Nav />
           <Button asChild size="default">
-            <a href="#contact">Hire Me</a>
+            <Link href="/#contact">Hire Me</Link>
           </Button>
         </div>
 
