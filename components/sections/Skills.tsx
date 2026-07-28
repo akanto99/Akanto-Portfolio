@@ -5,7 +5,7 @@ import { skills } from "@/data/skills";
 
 const Skills = () => {
   return (
-    <section id="skills" className="scroll-mt-20 py-24 xl:py-32">
+    <section id="skills" className="scroll-mt-20 py-16 xl:py-24">
       <Container>
         <SectionHeading eyebrow="Skills" title={skills.title} description={skills.description} />
 

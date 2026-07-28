@@ -6,7 +6,7 @@ import { certificates } from "@/data/certificates";
 
 const Certificates = () => {
   return (
-    <section id="certificates" className="scroll-mt-20 py-24 xl:py-32">
+    <section id="certificates" className="scroll-mt-20 py-16 xl:py-24">
       <Container>
         <SectionHeading
           eyebrow="Certificates"
