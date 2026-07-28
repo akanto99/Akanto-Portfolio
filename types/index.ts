@@ -71,6 +71,19 @@ export interface Project {
   github?: string;
 }
 
+export type BlogBlock =
+  | { type: "text"; text: string }
+  | { type: "steps"; items: string[] }
+  | { type: "code"; code: string }
+  | { type: "note"; text: string }
+  | { type: "table"; rows: [string, string][] };
+
+export interface BlogSection {
+  id: string;
+  heading: string;
+  blocks: BlogBlock[];
+}
+
 export interface BlogPost {
   slug: string;
   icon: ReactNode;
@@ -79,7 +92,8 @@ export interface BlogPost {
   excerpt: string;
   tags: string[];
   readTime: string;
-  content: string[];
+  content?: string[];
+  sections?: BlogSection[];
 }
 
 export interface ContactInfoItem {

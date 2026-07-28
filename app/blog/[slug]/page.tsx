@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Container from "@/components/shared/Container";
 import { Badge } from "@/components/ui/badge";
+import { TableOfContents, BlogSectionBlock } from "@/components/shared/BlogBlocks";
 import { blog } from "@/data/blog";
 import { siteConfig } from "@/lib/site-config";
 
@@ -74,13 +75,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {siteConfig.name} · {post.readTime}
         </p>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-10">
-          {post.content.map((paragraph, index) => (
-            <p key={index} className="leading-relaxed text-white/70">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+        {post.content && post.content.length > 0 && (
+          <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-10">
+            {post.content.map((paragraph, index) => (
+              <p key={index} className="leading-relaxed text-white/70">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {post.sections && post.sections.length > 0 && (
+          <div className="mt-10 flex flex-col gap-10 border-t border-white/10 pt-10">
+            <TableOfContents sections={post.sections} />
+            {post.sections.map((section) => (
+              <BlogSectionBlock key={section.id} section={section} />
+            ))}
+          </div>
+        )}
 
         <ul className="mt-10 flex flex-wrap gap-1.5">
           {post.tags.map((tag) => (

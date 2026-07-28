@@ -1,5 +1,6 @@
 import { Bell, Layers, Boxes } from "lucide-react";
 import { SiDart, SiFirebase } from "react-icons/si";
+import { FaApple } from "react-icons/fa";
 import type { BlogPost } from "@/types";
 
 export const blog: { title: string; description: string; posts: BlogPost[] } = {
@@ -85,6 +86,412 @@ export const blog: { title: string; description: string; posts: BlogPost[] } = {
         "That one rule is what makes the rest of the benefits possible. Because the domain layer has no Flutter or Firebase imports, its use cases are trivially unit-testable — no widget tree, no mocked platform channels, just plain Dart.",
         "It also means swapping a data source is a data-layer-only change. Moving a feature from a REST API to GraphQL, or adding an offline cache in front of Firestore, means writing a new implementation of an existing repository interface — the domain logic and the UI don't change at all.",
         "The honest trade-off is more files and more indirection for simple features. I don't reach for the full three-layer structure on a single settings screen — it earns its keep on features with real business rules, multiple data sources, or logic that needs to be tested independently of the UI.",
+      ],
+    },
+    {
+      slug: "ios-app-store-submission-guide",
+      icon: <FaApple size={18} />,
+      category: "iOS Deployment",
+      title: "🍎 iOS App Store Submission — Complete Guide",
+      excerpt:
+        "A complete A–Z walkthrough for shipping a Flutter app to the App Store — Apple Developer certificates, identifiers, provisioning profiles, test devices, and the push notification P12 setup.",
+      tags: ["iOS", "Apple Developer", "Xcode", "App Store", "Push Notifications"],
+      readTime: "15 min read",
+      content: [
+        "Apple Developer Certificate, Identifier, Profile, Device, Push Notification (P12) — সম্পূর্ণ A to Z গাইড। এটা আমি প্রতিটা client iOS release এ যে ধাপগুলো অনুসরণ করি, ঠিক সেই flow।",
+      ],
+      sections: [
+        {
+          id: "apple-id-login",
+          heading: "STEP 1 — Mac এ Client Apple ID Login",
+          blocks: [
+            { type: "text", text: "কোথায় যাবে: Xcode → Settings → Accounts" },
+            {
+              type: "steps",
+              items: [
+                "Xcode খোলো",
+                "Menu bar: Xcode → Settings → Accounts",
+                "বাম নিচে + (plus) button click করো",
+                '"Add Apple ID" select করো',
+                "Client এর Apple ID (email) দাও → Continue",
+                "Client এর iPhone এ 6-digit 2FA code যাবে",
+                "সেই code Xcode এ বসাও → Sign In",
+              ],
+            },
+            {
+              type: "note",
+              text: "Verify করো: Accounts list এ client এর নাম দেখা যাবে এবং Team এর নিচে Apple Developer Program দেখাবে।",
+            },
+          ],
+        },
+        {
+          id: "xcode-macos-check",
+          heading: "STEP 2 — Xcode ও macOS Version Check",
+          blocks: [
+            { type: "text", text: "Terminal খুলে run করো:" },
+            { type: "code", code: "xcodebuild -version\nsw_vers -productVersion" },
+            { type: "text", text: "Minimum requirement:" },
+            {
+              type: "steps",
+              items: ["Xcode: 15 বা তার বেশি", "macOS: 13 (Ventura) বা তার বেশি"],
+            },
+            { type: "text", text: 'Update দরকার হলে: App Store → search "Xcode" → Update' },
+            { type: "text", text: "Flutter project open করো:" },
+            { type: "code", code: "cd /your/project/path\nopen ios/Runner.xcworkspace" },
+            { type: "note", text: "সবসময় .xcworkspace open করবে — .xcodeproj না" },
+          ],
+        },
+        {
+          id: "csr-file",
+          heading: "STEP 3 — CSR File বানাও (Keychain Access)",
+          blocks: [
+            {
+              type: "text",
+              text: "Certificate বানাতে হলে আগে CSR (Certificate Signing Request) file দরকার।",
+            },
+            { type: "text", text: "কোথায় যাবে: Keychain Access → Certificate Assistant" },
+            {
+              type: "steps",
+              items: [
+                'Mac এ Keychain Access app খোলো (Spotlight: Cmd + Space → "Keychain Access" লিখো)',
+                "Menu bar থেকে: Keychain Access → Certificate Assistant → Request a Certificate From a Certificate Authority",
+                "Form fill করো (নিচের table দেখো)",
+                "Continue → Desktop এ save করো",
+              ],
+            },
+            {
+              type: "table",
+              rows: [
+                ["User Email Address", "তোমার/client এর email"],
+                ["Common Name", "[Your Name]"],
+                ["CA Email Address", "(খালি রাখো)"],
+                ["Request is", "✅ Saved to disk"],
+              ],
+            },
+            { type: "text", text: "Output: CertificateSigningRequest.certSigningRequest ফাইল তৈরি হবে" },
+            {
+              type: "note",
+              text: "এই একটা CSR file দিয়ে Development ও Distribution দুটো certificate বানানো যাবে",
+            },
+          ],
+        },
+        {
+          id: "identifier-create",
+          heading: "STEP 4 — Identifier Create করো",
+          blocks: [
+            {
+              type: "text",
+              text: "কোথায় যাবে: developer.apple.com → Certificates, Identifiers & Profiles → Identifiers",
+            },
+            {
+              type: "steps",
+              items: [
+                "Identifiers → + (plus) button click করো",
+                "Select: App IDs → Continue",
+                "Select: App → Continue",
+                "Fill করো (নিচের table দেখো)",
+              ],
+            },
+            {
+              type: "table",
+              rows: [
+                ["Description", "Your App Name"],
+                ["Bundle ID", "com.yourcompany.appname (Explicit select করো, Wildcard না)"],
+              ],
+            },
+            { type: "text", text: "Capabilities section এ scroll করো এবং প্রয়োজন অনুযায়ী check করো:" },
+            {
+              type: "steps",
+              items: [
+                "Push Notifications (push notification লাগলে)",
+                "Sign in with Apple (Apple login লাগলে)",
+                "Maps (map লাগলে)",
+              ],
+            },
+            { type: "text", text: "Continue → Register" },
+            {
+              type: "note",
+              text: "Bundle ID টা Xcode এর Bundle Identifier এর সাথে exact match করতে হবে",
+            },
+          ],
+        },
+        {
+          id: "distribution-certificate",
+          heading: "STEP 5 — iOS Distribution Certificate Create",
+          blocks: [
+            { type: "text", text: "App Store এ submit করার জন্য Distribution Certificate দরকার।" },
+            { type: "text", text: "কোথায় যাবে: developer.apple.com → Certificates → +" },
+            {
+              type: "steps",
+              items: [
+                "Certificates → + button click করো",
+                "Software section থেকে: Apple Distribution → Continue",
+                'CSR Upload: "Choose File" → Step 3 এ বানানো .certSigningRequest file select করো → Continue',
+                "Download করো → distribution.cer file আসবে",
+                "সেই .cer file এ double click করো → Keychain Access এ automatically install হবে",
+              ],
+            },
+            {
+              type: "note",
+              text: 'Verify করো: Keychain Access → My Certificates → "Apple Distribution: [Your Name]" দেখা যাবে',
+            },
+          ],
+        },
+        {
+          id: "development-certificate",
+          heading: "STEP 6 — iOS Development Certificate Create",
+          blocks: [
+            { type: "text", text: "Real device এ test run করার জন্য Development Certificate দরকার।" },
+            { type: "text", text: "কোথায় যাবে: developer.apple.com → Certificates → +" },
+            {
+              type: "steps",
+              items: [
+                "Certificates → + button click করো",
+                "Software section থেকে: Apple Development → Continue",
+                "CSR Upload: Same .certSigningRequest file আবার upload করো → Continue",
+                "Download → double click → Keychain এ install",
+              ],
+            },
+            { type: "note", text: "Development + Distribution দুটোই লাগে। একটা দিয়ে কাজ হবে না।" },
+          ],
+        },
+        {
+          id: "test-device",
+          heading: "STEP 7 — Test Device Add করো",
+          blocks: [
+            {
+              type: "text",
+              text: "Development profile এ device add না থাকলে real device এ app run হবে না।",
+            },
+            { type: "text", text: "কোথায় যাবে: developer.apple.com → Devices → +" },
+            { type: "text", text: "UDID বের করার উপায়:" },
+            {
+              type: "steps",
+              items: [
+                "iPhone টা Mac এ cable দিয়ে connect করো",
+                "Finder খোলো (Cmd + Space → Finder)",
+                "Sidebar এ iPhone এর নাম দেখা যাবে → click করো",
+                "Serial Number এ click করো → UDID এ switch হবে",
+                "Right click → Copy করো",
+              ],
+            },
+            { type: "text", text: "Device Register করো:" },
+            {
+              type: "table",
+              rows: [
+                ["Platform", "iOS"],
+                ["Device Name", "Test iPhone"],
+                ["Device ID", "(copied UDID paste করো)"],
+              ],
+            },
+            { type: "text", text: "→ Continue → Register" },
+          ],
+        },
+        {
+          id: "provisioning-profile",
+          heading: "STEP 8 — Provisioning Profile Create করো",
+          blocks: [
+            { type: "text", text: "Profile দুই ধরনের বানাতে হবে।" },
+            { type: "text", text: "কোথায় যাবে: developer.apple.com → Profiles → +" },
+            { type: "text", text: "8A — Distribution Profile (App Store Submit এর জন্য)" },
+            {
+              type: "steps",
+              items: [
+                "Profiles → + click করো",
+                "Distribution section: App Store Connect → Continue",
+                "App ID select করো: com.yourcompany.appname → Continue",
+                "Certificate select করো: iOS Distribution certificate (Step 5 এ বানানো) → Continue",
+                "Profile Name দাও: [Your Name] Distribution → Generate → Download",
+                ".mobileprovision file এ double click করো → Xcode এ install হবে",
+              ],
+            },
+            { type: "text", text: "8B — Development Profile (Device Testing এর জন্য)" },
+            {
+              type: "steps",
+              items: [
+                "Profiles → + click করো",
+                "Development section: iOS App Development → Continue",
+                "App ID select করো: com.yourcompany.appname → Continue",
+                "Certificate select করো: iOS Development certificate (Step 6 এ বানানো) → Continue",
+                "Device select করো: Test iPhone (Step 7 এ add করা) → Continue",
+                "Profile Name দাও: [Your Name] Development → Generate → Download → double click",
+              ],
+            },
+            {
+              type: "note",
+              text: 'Profile যদি "Invalid" দেখায় তাহলে delete করে নতুন বানাও — কারণ পুরনো/expire হওয়া certificate দিয়ে profile বানানো হয়েছিল।',
+            },
+          ],
+        },
+        {
+          id: "push-p12",
+          heading: "STEP 9 — Push Notification P12 Certificate বানাও",
+          blocks: [
+            { type: "text", text: "OneSignal / FCM এ push notification এর জন্য P12 file দরকার।" },
+            { type: "text", text: "9A — Apple Push Services Certificate বানাও" },
+            { type: "text", text: "কোথায় যাবে: developer.apple.com → Certificates → +" },
+            {
+              type: "steps",
+              items: [
+                "Certificates → + click করো",
+                "Services section থেকে: Apple Push Notification service SSL (Sandbox & Production) → Continue",
+                "App ID select করো: com.yourcompany.appname → Continue",
+                "CSR upload করো (.certSigningRequest file) → Continue",
+                "Download করো → double click করে Keychain এ install করো",
+              ],
+            },
+            { type: "text", text: "9B — Keychain থেকে P12 Export করো" },
+            {
+              type: "steps",
+              items: [
+                "Keychain Access খোলো",
+                "বাম দিকে: My Certificates click করো",
+                'খোঁজো: "Apple Push Services: com.yourcompany.appname"',
+                "সেটার উপর Right click করো",
+                'Export "Apple Push Services: com..." click করো',
+                "Format: Personal Information Exchange (.p12) select করো",
+                "Save করো → একটা password দাও (মনে রাখো!)",
+                "Mac এর login password দাও → Done",
+              ],
+            },
+            { type: "text", text: "Output: push_certificate.p12 file তৈরি হবে" },
+            { type: "text", text: "9C — OneSignal এ Upload করো" },
+            {
+              type: "code",
+              code: "OneSignal Dashboard\n→ App Settings\n→ Platforms → Apple iOS\n→ .p12 file upload করো\n→ Password দাও (9B তে যেটা দিয়েছিলে)\n→ Save",
+            },
+          ],
+        },
+        {
+          id: "xcode-archive",
+          heading: "STEP 10 — Xcode Final Setup ও Archive",
+          blocks: [
+            { type: "text", text: "কোথায় যাবে: Xcode → Runner → Signing & Capabilities" },
+            {
+              type: "steps",
+              items: [
+                "Runner.xcworkspace open করো",
+                "Left sidebar → Runner → Targets → Runner",
+                "Signing & Capabilities tab এ যাও",
+                "Fill করো (নিচের table দেখো)",
+              ],
+            },
+            {
+              type: "table",
+              rows: [
+                ["Team", "[Your Name] (YOUR_TEAM_ID)"],
+                ["Bundle ID", "com.yourcompany.appname"],
+                ["Auto Signing", "✅ Automatically manage"],
+              ],
+            },
+            { type: "text", text: "Xcode automatically provisioning profile নেবে" },
+            { type: "text", text: "Archive ও Upload করো:" },
+            {
+              type: "steps",
+              items: [
+                'Top bar এ device dropdown → "Any iOS Device (arm64)" select করো',
+                "Menu: Product → Archive",
+                "Archive শেষ হলে Organizer window আসবে",
+                '"Distribute App" click করো',
+                '"App Store Connect" select করো → Next',
+                '"Upload" select করো → Next → Next → Upload',
+              ],
+            },
+            { type: "text", text: "App Store Connect এ:" },
+            {
+              type: "steps",
+              items: [
+                "appstoreconnect.apple.com এ যাও",
+                "Apps → তোমার app → TestFlight (beta test) অথবা",
+                "App Store → Submit for Review",
+              ],
+            },
+          ],
+        },
+        {
+          id: "status-check",
+          heading: "📊 Quick Status Check",
+          blocks: [
+            {
+              type: "table",
+              rows: [
+                ["Certificates — Apple Push Services", "✅ Done"],
+                ["Certificates — iOS Development", "✅ Done"],
+                ["Certificates — iOS Distribution", "✅ Done"],
+                ["Certificates — Distribution Managed", "✅ Done"],
+                ["Identifiers — App ID", "✅ Done"],
+                ["Identifiers — OneSignal Extension", "✅ Done"],
+                ["Devices — Test iPhone", "✅ Done"],
+                ["Profiles — App Store Distribution", "⚠️ Invalid — Recreate"],
+                ["Profiles — Development", "⚠️ Invalid — Recreate"],
+                ["P12 Export — Push Notification", "🔄 Export needed"],
+              ],
+            },
+          ],
+        },
+        {
+          id: "common-errors",
+          heading: "⚠️ Common Errors ও Solutions",
+          blocks: [
+            { type: "text", text: '"Communication with Apple failed"' },
+            {
+              type: "steps",
+              items: [
+                "Manual flow ব্যবহার করো",
+                "Web এ Identifier, Certificate, Profile বানাও",
+                "Xcode এ manual signing select করো",
+                "Profile manually select করো",
+              ],
+            },
+            { type: "text", text: 'Profile "Invalid" দেখাচ্ছে' },
+            {
+              type: "steps",
+              items: [
+                "Developer site এ যাও → Profiles",
+                "Invalid profile delete করো",
+                "নতুন profile বানাও — নতুন certificate select করো",
+                "Download → double click → Xcode refresh করো",
+              ],
+            },
+            { type: "text", text: "Archive এ error আসছে" },
+            {
+              type: "steps",
+              items: [
+                "Xcode → Product → Clean Build Folder (Cmd+Shift+K)",
+                "Derived Data delete করো: Xcode → Settings → Locations → Derived Data → Arrow click",
+                "সেই folder delete করো → Xcode restart",
+              ],
+            },
+            { type: "text", text: '"No accounts with iTunes Connect access"' },
+            {
+              type: "steps",
+              items: [
+                "appstoreconnect.apple.com এ login করো",
+                "App টা create করা আছে কিনা check করো",
+                "Bundle ID match করছে কিনা confirm করো",
+              ],
+            },
+          ],
+        },
+        {
+          id: "useful-links",
+          heading: "🔗 Useful Links",
+          blocks: [
+            {
+              type: "steps",
+              items: [
+                "Apple Developer Portal — developer.apple.com",
+                "App Store Connect — appstoreconnect.apple.com",
+                "Apple Certificate Guide — developer.apple.com/help/account",
+                "Flutter iOS Deployment Docs — docs.flutter.dev/deployment/ios",
+              ],
+            },
+            {
+              type: "note",
+              text: "Client ও account-specific details (Team ID, bundle identifier, device names) এখানে generic placeholder দিয়ে রাখা হয়েছে — প্রতিটা real project এ নিজের actual values বসাতে হবে।",
+            },
+          ],
+        },
       ],
     },
   ],
