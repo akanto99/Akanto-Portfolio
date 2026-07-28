@@ -55,6 +55,12 @@ const CodePreviewCard = () => (
         {"}"}
         {"\n"}
         {"}"}
+        <motion.span
+          aria-hidden="true"
+          animate={{ opacity: [1, 1, 0, 0] }}
+          transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
+          className="ml-0.5 inline-block h-3 w-[6px] translate-y-[2px] bg-accent"
+        />
       </code>
     </pre>
   </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,9 +14,34 @@ import { siteConfig } from "@/lib/site-config";
 import { staggerContainer, fadeUp } from "@/lib/motion";
 
 const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const springTiltX = useSpring(tiltX, { stiffness: 150, damping: 18, mass: 0.4 });
+  const springTiltY = useSpring(tiltY, { stiffness: 150, damping: 18, mass: 0.4 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const relX = (event.clientX - rect.left) / rect.width - 0.5;
+    const relY = (event.clientY - rect.top) / rect.height - 0.5;
+    tiltY.set(relX * 16);
+    tiltX.set(relY * -16);
+  };
+
+  const handleMouseLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   return (
     <section
       id="home"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative flex min-h-screen scroll-mt-20 items-center pb-16 pt-32"
     >
       <AnimatedBackground />
@@ -108,8 +134,15 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          <div className="mx-auto hidden xl:flex">
-            <HeroVisual />
+          <div className="mx-auto hidden xl:flex" style={{ perspective: 800 }}>
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <motion.div style={{ rotateX: springTiltX, rotateY: springTiltY }}>
+                <HeroVisual />
+              </motion.div>
+            </motion.div>
           </div>
         </motion.div>
 

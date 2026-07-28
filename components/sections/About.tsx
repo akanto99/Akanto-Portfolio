@@ -13,7 +13,7 @@ const About = () => {
       <Container>
         <SectionHeading eyebrow="About" title={about.title} />
 
-        <div className="mt-14 grid grid-cols-1 gap-14 xl:grid-cols-[minmax(0,340px)_1fr] xl:items-start">
+        <div className="mt-14 grid grid-cols-1 gap-16 xl:grid-cols-[minmax(0,340px)_1fr] xl:items-start xl:gap-28">
           <Reveal className="order-2 xl:order-1">
             <AnimatedPhoto />
           </Reveal>
