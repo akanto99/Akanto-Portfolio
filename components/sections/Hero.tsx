@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Container from "@/components/shared/Container";
 import AnimatedBackground from "@/components/shared/AnimatedBackground";
-import HeroVisual from "@/components/shared/HeroVisual";
+import AnimatedPhoto from "@/components/shared/AnimatedPhoto";
 import { socialLinks } from "@/data/socials";
 import { hero } from "@/data/hero";
 import { siteConfig } from "@/lib/site-config";
@@ -25,9 +25,9 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
           variants={staggerContainer(0.12, 0.1)}
-          className="grid grid-cols-1 items-center gap-16 xl:grid-cols-[1.3fr_0.7fr] xl:gap-10"
+          className="grid grid-cols-1 items-center gap-16 xl:grid-cols-[1.05fr_0.95fr] xl:gap-12"
         >
-          <div className="flex flex-col gap-6 text-center xl:text-left">
+          <div className="order-2 flex flex-col gap-5 text-center xl:order-1 xl:text-left">
             <motion.div
               variants={fadeUp}
               className="mx-auto flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-white/60 xl:mx-0"
@@ -39,21 +39,25 @@ const Hero = () => {
               {hero.badge}
             </motion.div>
 
-            <motion.span
-              variants={fadeUp}
-              className="font-mono text-sm uppercase tracking-[0.2em] text-accent"
-            >
-              {hero.name} · {hero.title}
-            </motion.span>
-
             <motion.h1
               variants={fadeUp}
-              className="text-4xl font-semibold leading-[1.1] text-white sm:text-5xl xl:text-6xl"
+              className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl xl:text-6xl"
             >
-              {hero.headline}
+              {hero.name}
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="max-w-xl text-lg text-white/60 xl:max-w-none">
+            <motion.span
+              variants={fadeUp}
+              className="font-mono text-base uppercase tracking-[0.15em] text-accent sm:text-lg"
+            >
+              {hero.title}
+            </motion.span>
+
+            <motion.p variants={fadeUp} className="max-w-xl text-lg text-white/70 xl:max-w-none">
+              {hero.headline}
+            </motion.p>
+
+            <motion.p variants={fadeUp} className="max-w-xl text-base text-white/50 xl:max-w-none">
               {hero.intro}
             </motion.p>
 
@@ -108,9 +112,9 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          <div className="mx-auto hidden xl:flex">
-            <HeroVisual />
-          </div>
+          <motion.div variants={fadeUp} className="order-1 flex justify-center xl:order-2">
+            <AnimatedPhoto />
+          </motion.div>
         </motion.div>
 
         <motion.a
