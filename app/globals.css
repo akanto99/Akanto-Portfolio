@@ -3,27 +3,41 @@
 @tailwind utilities;
 
 @layer base {
- body{
-  @apply font-primary bg-primary text-white leading-loose;
- }
+  * {
+    @apply border-white/10;
+  }
 
+  html {
+    scroll-behavior: smooth;
+  }
 
- .h1{
-    @apply text-[35px] xl:text-[45px] leading-[1.1] font-semibold
- }
+  body {
+    @apply bg-primary font-sans leading-relaxed text-white antialiased;
+  }
 
- .h2{
-    @apply text-[28px] xl:text-[40px] leading-[1.1] font-semibold
- }
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
 
- .h3{
-    @apply text-[14px] xl:text-[20px] leading-[1.1] font-semibold
- }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
 
-.text-outline{
-   -webkit-text-stroke: 1px #ffffff;
+  ::-webkit-scrollbar-track {
+    @apply bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
 }
-.text-outline-hover{
-   -webkit-text-stroke: 1px #00ff99;
-}
+
+@layer utilities {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary;
+  }
 }

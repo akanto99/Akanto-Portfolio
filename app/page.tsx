@@ -1,63 +1,25 @@
-import { Button } from "@/components/ui/button";
-import {FiDownload} from "react-icons/fi";
-//components
-import Socials from "@/components/Socials";
-import Photo from "@/components/Photo";
-import Stats from "@/components/Stats";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Experience from "@/components/sections/Experience";
+import Skills from "@/components/sections/Skills";
+import Projects from "@/components/sections/Projects";
+import Services from "@/components/sections/Services";
+import Education from "@/components/sections/Education";
+import Certificates from "@/components/sections/Certificates";
+import Contact from "@/components/sections/Contact";
 
-
-const Home= () =>{
-  return <section className="h-full">
-    <div className="container mx-auto h-full">
-      <div className="flex flex-col xl:flex-row items-center justify-between 
-      xl: pt-8 xl:pb-24">
-        {/* Text */}
-        <div className="text-center xl:text-left order-2 xl:order-none">
-          <span className="text-xl ">Sowftware Developer </span>
-          <h1 className="h1 mb-6">Hello I'm <br /><span className="text-accent">Md Nahid Hassan Akanto</span></h1>
-          <p className="max-w-[500px] mb-9 text-white/80">
-  Welcome to my world of Flutter Mobile Application Development! Your Flutter Expert. 🚀<br /><br />
-
-  I'm Md Nahid Hassan Akanto, a passionate Flutter developer with 5+ years of experience in building high-quality, performance-driven mobile applications.<br /><br />
-
-  Let’s bring your ideas to life — feel free to reach out!<br />
-
-  
-</p>
-
-
-            {/* buttons & social */}
-            <div className="flex flex-col xl:flex-row items-center gap-8">
-              {/* <Button variant="outline" size="lg" className="uppercase-flex
-              items-center gap-2">
-                <span>Download CV</span>
-                <FiDownload className="text-xl"/>
-              </Button> */}
-                <Button asChild variant="outline" size="lg" className="uppercase flex items-center gap-2">
-                <a href="/resume.pdf" download>
-                  <span>Download CV</span>
-                  <FiDownload className="text-xl" />
-                </a>
-              </Button>
-
-              <div className="mb-8 xl:mb-0">
-                <Socials containerStyles="flex gap-6" iconStyles="w-9 h-9 border 
-                border-accent rounded-full flex justify-center items-center
-                text-accent text-base hover:bg-accent 
-                hover:text-primary hover:transition-all duration-500"/>
-              </div>
-            </div>
-        </div>
-
-        {/* Photo */}
-        <div className="order-1 xl:order-none mb-8 xl:mb-0">
-          <Photo />
-        </div>
-      </div>
-    </div>
-    <Stats/>
-    </section>
-  
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Experience />
+      <Skills />
+      <Projects />
+      <Services />
+      <Education />
+      <Certificates />
+      <Contact />
+    </>
+  );
 }
-
-export default Home
