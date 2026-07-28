@@ -78,6 +78,7 @@ export interface BlogPost {
   excerpt: string;
   tags: string[];
   readTime: string;
+  content: string[];
 }
 
 export interface ContactInfoItem {
