@@ -48,7 +48,7 @@ export const projectsData: { title: string; description: string; items: Project[
         "Firebase-backed content delivery and progress tracking",
       ],
       stack: ["Flutter", "Dart", "Firebase"],
-      image: "/chaya1.png",
+      image: "/chaya.png",
     },
     {
       num: "04",
@@ -65,5 +65,21 @@ export const projectsData: { title: string; description: string; items: Project[
       stack: ["Flutter", "Dart", "Firebase"],
       image: "/smdoc.png",
     },
+    {
+  num: "05",
+  category: "Learning & Rewards Platform",
+  title: "Shikho Earn",
+  description:
+    "A Flutter-based learning and rewards platform combining interactive quizzes, task-based activities, user engagement, and reward management into a single scalable mobile experience.",
+  features: [
+    "Interactive quizzes and learning activities",
+    "Task-based earning and reward system",
+    "Points, rewards, and withdrawal management",
+    "Leaderboard and user engagement system",
+    "Modern dashboard with personalized activity insights",
+  ],
+  stack: ["Flutter", "Dart", "BLoC", "Firebase", "REST API", "AdMob"],
+  image: "/shikho.jpg",
+},
   ],
 };
