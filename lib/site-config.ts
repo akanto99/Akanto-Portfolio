@@ -8,7 +8,7 @@ export const siteConfig = {
   email: "akanto.appdev@gmail.com",
   phone: "+880 192 8387003",
   location: "Uttara Sector-10, Dhaka, Bangladesh",
-  resumeUrl: "Nahid_Flutter_Developer_Resume.pdf",
+  resumeUrl: "Nahid_Resume_Flutter_Developer.pdf",
   keywords: [
     "Flutter Developer",
     "Senior Flutter Developer",
