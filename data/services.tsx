@@ -10,7 +10,7 @@ export const services: { title: string; description: string; items: ServiceItem[
       icon: <Smartphone size={32} />,
       title: "Cross-Platform App Development",
       description:
-        "End-to-end Flutter development for Android and iOS from a single codebase — architected for performance, scalability, and long-term maintainability.",
+        "End-to-end Flutter development for Android and iOS from a single codebase — architected for performance, scalability, and long-term maintainability. ",
     },
     {
       num: "02",
