@@ -27,13 +27,24 @@ const Projects = () => {
                 <article className="grid grid-cols-1 items-center gap-10 xl:grid-cols-2 xl:gap-16">
                   <div className={isReversed ? "xl:order-2" : "xl:order-1"}>
                     <div className="group relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-surface">
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} application screenshot`}
-                        fill
-                        sizes="(max-width: 1200px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} application screenshot`}
+                          fill
+                          sizes="(max-width: 1200px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-accent/20 via-surface to-surface p-8 text-center transition-transform duration-700 ease-out group-hover:scale-105">
+                          <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                            {project.category}
+                          </span>
+                          <span className="text-3xl font-semibold text-white sm:text-4xl">
+                            {project.title}
+                          </span>
+                        </div>
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/0 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
                       <span className="absolute left-5 top-5 font-mono text-5xl font-extrabold text-white/10">
                         {project.num}

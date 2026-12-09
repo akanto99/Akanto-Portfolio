@@ -6,7 +6,7 @@ const JsonLd = () => {
     "@type": "Person",
     name: siteConfig.name,
     url: siteConfig.url,
-    jobTitle: "Senior Flutter Mobile Application Developer",
+    jobTitle: "Flutter Mobile Application & Full-Stack Developer",
     email: siteConfig.email,
     image: `${siteConfig.url}/aka.png`,
     address: {
@@ -31,6 +31,10 @@ const JsonLd = () => {
       "Provider",
       "Android",
       "iOS",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
     ],
   };
 

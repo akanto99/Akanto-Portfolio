@@ -3,20 +3,21 @@ import type { AboutInfoItem, AboutStat } from "@/types";
 export const about = {
   title: "About Me",
   paragraphs: [
-    "I'm a Senior Flutter Mobile Application Developer with 5+ years of experience designing and shipping cross-platform apps for startups and product teams. I specialize in turning complex requirements into fast, reliable Android and iOS experiences from a single Flutter codebase.",
-    "My day-to-day is built around Clean Architecture and predictable state management with BLoC and Provider — code that stays maintainable as a codebase and a team grow. I integrate Firebase (Auth, Firestore, Cloud Messaging) and REST APIs to connect apps to real-world backends, and I care as much about performance, testability, and CI/CD as I do about pixel-perfect UI.",
-    "I've delivered on-demand service platforms, workforce management tools, edtech apps, and healthcare utilities — often owning a feature from architecture through App Store and Play Store release.",
+    "I'm a Flutter Mobile Application & Full-Stack Developer with 4+ years of hands-on experience building cross-platform apps for Android and iOS, backed by a CSE degree. I turn complex requirements into fast, reliable mobile experiences from a single Flutter codebase.",
+    "My work is built on Clean Architecture, MVVM and the Repository Pattern, with BLoC, Provider or Riverpod for state. I build offline-first apps, real-time features with Socket.IO and WebSocket, and integrations with Firebase/FCM, Google Maps and local payment gateways. On the web side I build with Next.js, TypeScript, Node.js/Express and MongoDB.",
+    "Recently I took Seliven School, a multi-tenant school management SaaS, from idea to live production as a solo developer, and built PS Safety / SOS, a personal-safety platform now in public beta. I use AI-assisted development with Claude Code to plan, build, test and ship faster.",
   ],
   info: [
     { label: "Name", value: "Md. Nahid Hassan Akanto" },
-    { label: "Role", value: "Senior Flutter Developer" },
-    { label: "Experience", value: "5+ Years" },
+    { label: "Role", value: "Flutter & Full-Stack Developer" },
+    { label: "Experience", value: "4+ Years" },
     { label: "Location", value: "Dhaka, Bangladesh" },
     { label: "Email", value: "akanto.appdev@gmail.com" },
     { label: "Availability", value: "Open to opportunities" },
   ] satisfies AboutInfoItem[],
+  // TODO: confirm "Projects completed", "Core technologies" and "Code commits"; they predate this update and were not re-checked.
   stats: [
-    { value: 5, suffix: "+", label: "Years of experience" },
+    { value: 4, suffix: "+", label: "Years of experience" },
     { value: 26, label: "Projects completed" },
     { value: 5, label: "Core technologies" },
     { value: 2000, suffix: "+", label: "Code commits" },

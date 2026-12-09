@@ -66,7 +66,8 @@ export interface Project {
   description: string;
   features: string[];
   stack: string[];
-  image: string;
+  /** Screenshot in /public. Without one, the card shows a titled placeholder. */
+  image?: string;
   live?: string;
   github?: string;
 }

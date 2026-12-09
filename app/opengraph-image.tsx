@@ -38,7 +38,7 @@ export default function OpengraphImage() {
           {siteConfig.name}
         </div>
         <div style={{ fontSize: 28, color: "#34d399", textAlign: "center" }}>
-          Senior Flutter Mobile Application Developer
+          Flutter Mobile Application & Full-Stack Developer
         </div>
       </div>
     ),

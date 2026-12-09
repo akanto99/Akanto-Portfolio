@@ -81,5 +81,22 @@ export const projectsData: { title: string; description: string; items: Project[
   stack: ["Flutter", "Dart", "BLoC", "Firebase", "REST API", "AdMob"],
   image: "/shikho.jpg",
 },
+    {
+      num: "06",
+      category: "Multi-Tenant Education SaaS",
+      title: "Seliven School",
+      description:
+        "A multi-tenant school management SaaS for Bangladesh that I designed and built solo with AI-assisted development: a Next.js web portal and API for super admin, headmaster and accountant, plus a Flutter app for teachers, students and guardians.",
+      features: [
+        "Strict tenant isolation in every database query, with cross-tenant security tests",
+        "argon2id passwords, JWT with rotating refresh tokens, TOTP 2FA and Brevo email OTP",
+        "Attendance, routines with clash detection, fees and receipts, salaries, exams and results",
+        "Branded Bengali PDF marksheets, receipts and ID cards; question bank with print-ready papers",
+        "Offline-first Flutter attendance (Drift sync queue) and FCM push notifications",
+        "Serial DB round trips on the dashboard cut from 15 to 4–5, guarded by a query-budget test",
+      ],
+      stack: ["Next.js 16", "TypeScript", "MongoDB Atlas", "Flutter", "Provider", "Drift", "FCM", "Supabase Storage", "Netlify", "GitHub Actions"],
+      live: "https://school.seliven.com",
+    },
   ],
 };
