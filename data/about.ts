@@ -5,7 +5,7 @@ export const about = {
   paragraphs: [
     "I'm a Flutter Mobile Application Developer with 4+ years of hands-on experience building cross-platform apps for Android and iOS, backed by a CSE degree. I turn complex requirements into fast, reliable mobile experiences from a single Flutter codebase.",
     "My work is built on Clean Architecture, MVVM and the Repository Pattern, with BLoC, Provider or Riverpod for state. I build offline-first apps, real-time features with Socket.IO and WebSocket, and integrations with Firebase/FCM, Google Maps and local payment gateways. On the web side I build with Next.js, TypeScript, Node.js/Express and MongoDB.",
-    "Recently I took Seliven School, a multi-tenant school management SaaS, from idea to live production as a solo developer, and built PS Safety / SOS, a personal-safety platform now in public beta. Also I use AI-assisted development for plan, build, test and ship faster.",
+    "Recently I took Seliven School, a multi-tenant school management SaaS, from idea to live production as a solo developer, and built PS Safety / SOS, a personal-safety platform now in public beta. I also use AI-assisted development to plan, build, test and ship faster.",
   ],
   info: [
     { label: "Name", value: "Md. Nahid Hassan Akanto" },
