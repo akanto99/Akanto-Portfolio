@@ -1,3 +1,4 @@
+
 import {
   SiC,
   SiCplusplus,
@@ -21,9 +22,29 @@ import {
   SiVercel,
   SiGithubactions,
   SiClaude,
+  SiReact,
+  SiGraphql,
+  SiRedis,
+  SiGooglemaps,
+  SiStripe,
+  SiAndroidstudio,
+  SiXcode,
 } from "react-icons/si";
-import { FaAndroid, FaApple, FaFigma, FaGit, FaJava, FaJs, FaLaravel } from "react-icons/fa";
-import { Boxes, Layers, Workflow, Database, UploadCloud } from "lucide-react";
+import { FaAndroid, FaApple, FaFigma, FaGit, FaJava, FaJs} from "react-icons/fa";
+import {
+  Boxes,
+  Layers,
+  Workflow,
+  Database,
+  UploadCloud,
+  CreditCard,
+  WifiOff,
+  RefreshCw,
+  Bell,
+  Store,
+  ChefHat,
+  Tablet,
+} from "lucide-react";
 import type { SkillCategory } from "@/types";
 
 export const skills: { title: string; description: string; categories: SkillCategory[] } = {
@@ -49,8 +70,17 @@ export const skills: { title: string; description: string; categories: SkillCate
         { icon: <Boxes size={28} />, name: "BLoC" },
         { icon: <Layers size={28} />, name: "Provider" },
         { icon: <Layers size={28} />, name: "Riverpod" },
+        { icon: <SiReact />, name: "React" },
         { icon: <SiNextdotjs />, name: "Next.js" },
-        { icon: <FaLaravel />, name: "Laravel" },
+      ],
+    },
+    {
+      category: "Architecture",
+      skills: [
+        { icon: <Layers size={28} />, name: "Clean Architecture" },
+        { icon: <Layers size={28} />, name: "MVVM" },
+        { icon: <Layers size={28} />, name: "Repository Pattern" },
+        { icon: <Boxes size={28} />, name: "OOP" },
       ],
     },
     {
@@ -60,7 +90,10 @@ export const skills: { title: string; description: string; categories: SkillCate
         { icon: <SiExpress />, name: "Express" },
         { icon: <SiFirebase />, name: "Firebase" },
         { icon: <Workflow size={28} />, name: "REST API" },
+        { icon: <SiGraphql />, name: "GraphQL" },
+        { icon: <Workflow size={28} />, name: "JWT" },
         { icon: <SiSocketdotio />, name: "Socket.io" },
+        { icon: <Workflow size={28} />, name: "SSE" },
         { icon: <SiWebrtc />, name: "WebRTC" },
         { icon: <SiJson />, name: "JSON" },
       ],
@@ -69,10 +102,35 @@ export const skills: { title: string; description: string; categories: SkillCate
       category: "Databases",
       skills: [
         { icon: <SiMongodb />, name: "MongoDB" },
+        { icon: <Database size={28} />, name: "Mongoose" },
         { icon: <SiMysql />, name: "MySQL" },
+        { icon: <SiRedis />, name: "Redis" },
         { icon: <SiSqlite />, name: "SQLite / Drift" },
         { icon: <SiSupabase />, name: "Supabase" },
         { icon: <Database size={28} />, name: "Cloud Firestore" },
+      ],
+    },
+    {
+      category: "Integrations",
+      skills: [
+        { icon: <SiGooglemaps />, name: "Google Maps" },
+        { icon: <Bell size={28} />, name: "FCM / OneSignal" },
+        { icon: <Workflow size={28} />, name: "Deep Linking" },
+        { icon: <SiStripe />, name: "Stripe" },
+        { icon: <CreditCard size={28} />, name: "SSLCommerz / bKash / Nagad" },
+        { icon: <CreditCard size={28} />, name: "Payment Terminal" },
+        { icon: <Workflow size={28} />, name: "AI / LLM / RAG" },
+      ],
+    },
+    {
+      category: "Mobile Systems",
+      skills: [
+        { icon: <Store size={28} />, name: "POS" },
+        { icon: <ChefHat size={28} />, name: "KDS" },
+        { icon: <Tablet size={28} />, name: "Kiosk Mode" },
+        { icon: <WifiOff size={28} />, name: "Offline-First" },
+        { icon: <RefreshCw size={28} />, name: "Data Sync" },
+        { icon: <UploadCloud size={28} />, name: "Background Pro." },
       ],
     },
     {
@@ -80,6 +138,8 @@ export const skills: { title: string; description: string; categories: SkillCate
       skills: [
         { icon: <FaGit />, name: "Git" },
         { icon: <SiClaude />, name: "Claude Code" },
+        { icon: <SiAndroidstudio />, name: "Android Studio" },
+        { icon: <SiXcode />, name: "Xcode" },
         { icon: <SiPostman />, name: "Postman" },
         { icon: <FaFigma />, name: "Figma" },
         { icon: <SiAdobexd />, name: "Adobe XD" },

@@ -104,9 +104,7 @@ const Projects = () => {
                             </a>
                           )}
                         </>
-                      ) : (
-                        <Badge variant="outline">Confidential Client Project</Badge>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </article>

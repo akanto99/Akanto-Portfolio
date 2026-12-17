@@ -35,38 +35,9 @@ export const projectsData: { title: string; description: string; items: Project[
       stack: ["Flutter", "Dart", "JSON API"],
       image: "/attendly1.png",
     },
+  
     {
-      num: "03",
-      category: "EdTech Learning Platform",
-      title: "Chaya",
-      description:
-        "An education guidance app built to give Bangladeshi students and parents structured access to curated resources, expert tutorials, and interactive learning tools across all academic levels.",
-      features: [
-        "Curated academic resources and expert video tutorials",
-        "Hybrid Android/iOS support from a single Flutter codebase",
-        "Instant Q&A tooling connecting students with guidance",
-        "Firebase-backed content delivery and progress tracking",
-      ],
-      stack: ["Flutter", "Dart", "Firebase"],
-      image: "/chaya.png",
-    },
-    {
-      num: "04",
-      category: "Healthcare Utility App",
-      title: "Smart Doctor",
-      description:
-        "An instant medical companion app for Bangladesh — disease and symptom lookup, hospital and specialist discovery, emergency ambulance location, and an instant blood-donor connection network.",
-      features: [
-        "Disease, symptom, and treatment lookup",
-        "Hospital and specialist discovery",
-        "Nearest-ambulance locator for emergencies",
-        "Instant blood-donor connection network",
-      ],
-      stack: ["Flutter", "Dart", "Firebase"],
-      image: "/smdoc.png",
-    },
-    {
-  num: "05",
+  num: "03",
   category: "Learning & Rewards Platform",
   title: "Shikho Earn",
   description:
@@ -82,7 +53,7 @@ export const projectsData: { title: string; description: string; items: Project[
   image: "/shikho.jpg",
 },
     {
-      num: "06",
+      num: "04",
       category: "Multi-Tenant Education SaaS",
       title: "Seliven School",
       description:
@@ -96,7 +67,39 @@ export const projectsData: { title: string; description: string; items: Project[
         "Serial DB round trips on the dashboard cut from 15 to 4–5, guarded by a query-budget test",
       ],
       stack: ["Next.js 16", "TypeScript", "MongoDB Atlas", "Flutter", "Provider", "Drift", "FCM", "Supabase Storage", "Netlify", "GitHub Actions"],
-      live: "https://school.seliven.com",
+      image: "/square-1080.png",
+      live: "https://edu.seliven.com",
     },
+    {
+      num: "05",
+      category: "Healthcare Utility App",
+      title: "Smart Doctor",
+      description:
+        "An instant medical companion app for Bangladesh — disease and symptom lookup, hospital and specialist discovery, emergency ambulance location, and an instant blood-donor connection network.",
+      features: [
+        "Disease, symptom, and treatment lookup",
+        "Hospital and specialist discovery",
+        "Nearest-ambulance locator for emergencies",
+        "Instant blood-donor connection network",
+      ],
+      stack: ["Flutter", "Dart", "Firebase"],
+      image: "/smdoc.png",
+    },
+      {
+      num: "06",
+      category: "EdTech Learning Platform",
+      title: "Chaya",
+      description:
+        "An education guidance app built to give Bangladeshi students and parents structured access to curated resources, expert tutorials, and interactive learning tools across all academic levels.",
+      features: [
+        "Curated academic resources and expert video tutorials",
+        "Hybrid Android/iOS support from a single Flutter codebase",
+        "Instant Q&A tooling connecting students with guidance",
+        "Firebase-backed content delivery and progress tracking",
+      ],
+      stack: ["Flutter", "Dart", "Firebase"],
+      image: "/chaya.png",
+    },
+    
   ],
 };

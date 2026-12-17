@@ -6,8 +6,8 @@ export const experience = {
     "A track record of building production Flutter apps, and now shipping full-stack products end-to-end as a solo developer.",
   items: [
     {
-      company: "Self-employed",
-      position: "Founder / Lead Developer",
+      company: "Personal Project",
+      position: "Independent Software Developer",
       duration: "Aug 2026 — Present",
       achievements: [
         "Seliven School: designed and built a multi-tenant school management SaaS as a solo developer with AI-assisted development (Claude Code), live at school.seliven.com.",
@@ -18,7 +18,7 @@ export const experience = {
     },
     {
       company: "Labfry Technology",
-      position: "Core Flutter Developer (Mobile Infrastructure)",
+      position: "Senior Mobile Application Developer",
       duration: "May 2025 — Jul 2026",
       achievements: [
         "Architected and delivered production Flutter apps across the Dinmajur customer, task/freelancer and retailer ecosystem.",
@@ -30,7 +30,7 @@ export const experience = {
     },
     {
       company: "Prospect Engine LLC",
-      position: "Flutter App & iOS Developer",
+      position: "Core Flutter Developer (Mobile Infrastructure)",
       duration: "Nov 2023 — Mar 2025",
       achievements: [
         "Architected and developed production-ready Flutter apps for Android and iOS with scalable, maintainable architecture.",

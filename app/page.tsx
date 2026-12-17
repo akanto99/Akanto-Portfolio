@@ -1,8 +1,8 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
-import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
 import Services from "@/components/sections/Services";
 import Education from "@/components/sections/Education";
 import Certificates from "@/components/sections/Certificates";
@@ -15,8 +15,8 @@ export default function Home() {
       <Hero />
       <About />
       <Experience />
-      <Skills />
       <Projects />
+      <Skills />
       <Services />
       <Education />
       <Certificates />
